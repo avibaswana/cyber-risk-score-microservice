@@ -8,6 +8,6 @@ import (
 
 func HealthCheck(c *gin.Context) {
 	c.IndentedJSON(http.StatusOK, gin.H{
-		"message": "Server is running smoothly!",
+		"message": "Server is running smoothly!!",
 	})
 }
