@@ -1,11 +1,10 @@
- default:
+default:
   image: docker:24.0.5
   services:
     - name: docker:24.0.5
       alias: docker
       command:
         - "--tls=false"
-        - "--insecure-registry=192.168.42.225:32480"
 
 
 variables:
@@ -64,7 +63,9 @@ deploy:
     # webserver env variables
     - sed -i -e "s|VAR_MONGO_URI|$VAR_MONGO_URI|g" kubernetes/web.yml
     - sed -i -e "s|VAR_PORT|$VAR_PORT|g" kubernetes/web.yml
+    # - kubectl --insecure-skip-tls-verify apply -f kubernetes/pvc.yml
+    # - kubectl --insecure-skip-tls-verify apply -f kubernetes/mongo.yml
     - kubectl --insecure-skip-tls-verify apply -f kubernetes/web.yml
-#    - kubectl --insecure-skip-tls-verify apply -f kubernetes/svc.yml
+    # - kubectl --insecure-skip-tls-verify apply -f kubernetes/svc.yml
   only:
     - main
