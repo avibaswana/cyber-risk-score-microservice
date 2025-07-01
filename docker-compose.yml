@@ -11,6 +11,7 @@ services:
     environment:
       - MONGO_URI=mongodb://mongodb:27017
       - PORT=8080
+      - AGENT_API=https://vm2.k8.c3ihub/api/v1
     volumes:
       - .:/app 
     networks:

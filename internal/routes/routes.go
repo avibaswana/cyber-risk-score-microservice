@@ -18,6 +18,8 @@ func SetupRouter() *gin.Engine {
 	v1 := router.Group("/api/v1")
 	{
 		v1.GET("/health", handlers.HealthCheck)
+		v1.GET("/syncAgents", handlers.FetchAgents)
+		v1.GET("/agents", handlers.GetAgents)
 	}
 
 	return router
