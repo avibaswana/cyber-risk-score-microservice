@@ -1,0 +1,22 @@
+
+
+# Ignore log files
+*.log
+
+# Ignore Mac OS metadata files
+.DS_Store
+
+# Ignore vendor dependencies (if you use Go modules, no need to commit vendor)
+vendor/
+
+# Ignore Docker-specific files (optional, but usually not needed in repo)
+.dockerignore
+
+# Ignore build binaries and executables (optional)
+bin/
+*.exe
+*.out
+
+# Ignore editor/IDE config files (add as needed)
+.vscode/
+.idea/

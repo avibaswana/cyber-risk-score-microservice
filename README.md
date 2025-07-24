@@ -75,7 +75,7 @@ risk/
 │       └── mongo.go                       # MongoDB insert/update logic
 │
 ├── .env                                   # Stores API base URLs, cookie, Mongo URI, DB info
-├── go.mod / go.sum                        # Dependencies
+├── go.mod / go.sum / Dockerfile / docker-compose.yml                # Dependencies
 
 ```
 

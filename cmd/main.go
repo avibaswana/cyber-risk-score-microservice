@@ -41,7 +41,7 @@ func startHTTPServer() {
 	router := mux.NewRouter()
 	router.HandleFunc("/api/v1/risk-scores", handlers.GetRiskScores).Methods("GET")
 
-	log.Println("Risk Score API listening at http://localhost:8080")
+	log.Println("Risk Score API listening at http://localhost:8082")
 	if err := http.ListenAndServe(":8080", router); err != nil {
 		log.Fatalf("Failed to start HTTP server: %v", err)
 	}
