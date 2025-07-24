@@ -153,7 +153,7 @@ Example response:
 
 To test the API server:
 ```bash
-curl http://localhost:8080/api/v1/risk-scores
+curl http://localhost:8082/api/v1/risk-scores
 ```
 
 ---
