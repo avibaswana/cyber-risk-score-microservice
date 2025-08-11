@@ -46,10 +46,16 @@ func fetchVulnsInternal(agentID string) (map[string]float64, error) {
 		return nil, fmt.Errorf("failed to create request: %w", err)
 	}
 
+	refererURL := os.Getenv("SOC_REFERER_URL")
+	if refererURL == "" {
+		refererURL = "https://example.com/"
+	}
+	
 	req.Header.Set("Cookie", cookieVal)
 	req.Header.Set("Accept", "application/json, text/plain, */*")
-	req.Header.Set("Referer", "https://soc-v2.k8.c3ihub/")
+	req.Header.Set("Referer", refererURL)
 	req.Header.Set("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36")
+
 
 	client := &http.Client{
 		Timeout: 60 * time.Second,
